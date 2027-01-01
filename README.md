@@ -2,6 +2,14 @@
 
 SeedLens is a client-side mod for Minecraft Java Edition that combines a minimap and a full-screen world map with seed-based biome and structure predictions, live player tracking, and custom waypoints.
 
+## Map previews
+
+These images were generated from the mod's renderer with a test seed and sample waypoints. The headless preview harness uses Java2D for text and controls, so fonts and spacing can differ in Minecraft.
+
+![World map with biome colors, waypoints and structure controls](docs/world-map.png)
+
+![Circular minimap with coordinates, biome and nearest waypoint](docs/minimap.png)
+
 ## Installation
 
 1. Install Fabric Loader 0.18 or later and Fabric API for Minecraft **1.21.11**. This build requires **Windows x64 and Java 21**.
