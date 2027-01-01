@@ -1,0 +1,14 @@
+/classes/
+/build/
+/dist/
+/config/
+*.dll
+*.jar
+*.log
+*.err
+*.class
+*.png
+settings.json
+waypoints.json
+*.tmp
+.env*

@@ -1,0 +1,1 @@
+{"schemaVersion": 1, "id": "seedlens", "version": "1.4.0", "name": "SeedLens", "environment": "client", "entrypoints": {"client": ["seedlens.SeedLens"], "seedcrackerx": ["seedlens.SeedLink"]}, "depends": {"fabricloader": ">=0.18.0", "minecraft": "1.21.11", "java": ">=21", "fabric-api": "*"}}
