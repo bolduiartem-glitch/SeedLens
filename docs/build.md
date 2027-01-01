@@ -12,3 +12,11 @@ Use `-Libraries` if the launcher libraries are stored outside the game directory
 
 Predictions use [Cubiomes](https://github.com/Cubitect/cubiomes) with changes from [SeedForge](https://github.com/fwsoapy/seedforge). Their MIT license notices are included. Public releases use SeedLens's own structure symbols. Game files, other mods, private settings and third-party icon packs are excluded.
 
+
+## Experimental ports
+
+After preparing the native source tree with build.ps1, run the following command using Python 3.12. Supply the actual target client remapped into intermediary names, a directory with the matching Fabric API nested JARs (base, lifecycle events, rendering), the launcher library directory, SeedCrackerX API JAR and Zig. The build directory for each target must be clean. The script compiles against the target client, selects its native generator version, and runs terrain and seed transfer checks.
+
+```powershell
+py -3.12 port.py 1.21.9 C:\Java\jdk-21\bin client-intermediary.jar api libraries seedcrackerX-2.15.6.jar C:\Zig\zig.exe
+```
