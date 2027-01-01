@@ -11,7 +11,7 @@ class Check {
     var key=new Atlas.Key(12345,d,x,z,4);
     var tile=a.load(key);a.cache.put(key,tile);n+=tile.marks().size();
    }
-   a.pin(d,c*512+720,c*512+100,"Дом");
+   a.pin(d,c*512+720,c*512+100,"Home");
    var small=a.render(144,144,c*512,c*512,4,d,true,-1,0,0,0,true);
    var big=a.render(400,270,c*512,c*512,4,d,false,-1,0,0,90,true);
    if(big.getRGB(0,0)==0xff17222a)throw new AssertionError();System.out.println(d+" structures "+n+" biome "+a.biome(d,c*512,c*512,4));

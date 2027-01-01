@@ -44,7 +44,10 @@ Push-Location "$b\api"
 try {Invoke-Checked "$bin\jar.exe" @('xf',$ApiJar,'META-INF/jars')} finally {Pop-Location}
 $dependencies=(Get-ChildItem "$b\api" -Recurse -Filter *.jar).FullName
 $libs=(Get-ChildItem $Libraries -Recurse -Filter *.jar | Where-Object Name -NotMatch 'natives-' | Sort-Object LastWriteTime -Descending).FullName
-$cp=(@($client,$SeedCrackerApiJar)+@($dependencies)+@($libs)) -join ';'
+$preferred = foreach ($pattern in 'gson-2.13.2.jar','jna-5.17.0.jar','jna-platform-5.17.0.jar','fabric-loader-0.20.1.jar','guava-33.5.0-jre.jar','brigadier-1.3.10.jar','datafixerupper-9.0.19.jar') {
+ $libs | Where-Object { (Split-Path $_ -Leaf) -eq $pattern } | Select-Object -First 1
+}
+$cp=(@($client)+@($dependencies)+@($preferred)+@($libs)+@($SeedCrackerApiJar)) -join ';'
 function Compile-Java([string]$folder,[string]$out,[string]$path) {
  $options=@('-proc:none','-encoding','UTF-8','--release','21','-cp',$path,'-d',$out)+(Get-ChildItem "$folder\*.java").FullName
  $options | ForEach-Object {'"'+$_.Replace('\','/')+'"'} | Set-Content "$b\javac.args" -Encoding utf8NoBOM
@@ -63,3 +66,4 @@ try {
  }
 } finally {Pop-Location}
 Get-FileHash $jar
+

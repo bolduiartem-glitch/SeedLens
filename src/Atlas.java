@@ -20,9 +20,9 @@ class Atlas {
  final int[] colors=new int[256];
  final String[] biomes=new String[256];
  final BufferedImage[] icons=new BufferedImage[26];
- static final String[] names="—|Пирамида|Храм джунглей|Хижина ведьмы|Иглу|Деревня|Руины океана|Корабль|Монумент|Особняк|Аванпост|Портал|Портал Незера|Древний город|Клад|Шахта|Колодец|Жеода|Крепость Незера|Бастион|Город Энда|Врата|Остров|Руины троп|Камеры испытаний|Цитадель".split("[|]");
+ static final String[] names="—|Desert Pyramid|Jungle Temple|Swamp Hut|Igloo|Village|Ocean Ruins|Shipwreck|Ocean Monument|Woodland Mansion|Pillager Outpost|Ruined Portal|Ruined Portal (Nether)|Ancient City|Buried Treasure|Mineshaft|Desert Well|Amethyst Geode|Nether Fortress|Bastion Remnant|End City|End Gateway|End Island|Trail Ruins|Trial Chambers|Stronghold".split("[|]");
  static final int[][] groups={{5,25,13,24,1,2,3,4,6,7,8,9,10,11,14,15,16,17,23},{18,19,12},{20,21}};
- static final String[] dims={"Обычный мир","Незер","Энд"};
+ static final String[] dims={"Overworld","Nether","End"};
  final Terrain terrain=new Terrain();
  static class Settings {
   boolean surface=true;
@@ -87,7 +87,7 @@ class Atlas {
  void save(){
   try{
    write("settings.json",new Gson().toJson(cfg));write("waypoints.json",pins.toString());
-  }catch(Exception e){error="Не удалось записать настройки";e.printStackTrace();}
+  }catch(Exception e){error="Couldn't write settings";e.printStackTrace();}
  }
  void write(String name,String value)throws Exception{
   Path temp=dir.resolve(name+".tmp");
@@ -117,7 +117,7 @@ class Atlas {
  }
  void request(Key k){
   if(cache.containsKey(k)||pending.size()>=6||!pending.add(k)||!error.isEmpty())return;
-  pool.execute(()->{try{ready.add(Map.entry(k,load(k)));}catch(Throwable e){error="Ошибка генератора";e.printStackTrace();pending.remove(k);}});
+  pool.execute(()->{try{ready.add(Map.entry(k,load(k)));}catch(Throwable e){error="Generator error";e.printStackTrace();pending.remove(k);}});
  }
  void collect(){
   for(var item=ready.poll();item!=null;item=ready.poll()){

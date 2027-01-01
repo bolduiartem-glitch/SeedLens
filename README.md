@@ -1,31 +1,33 @@
 # SeedLens
 
-Клиентская карта для Minecraft Java Edition. Мини-карта находится слева, большая карта открывается внутри игры по **M** или **J**. Координаты и направление берутся из клиента. F3 не нужен.
+SeedLens is a client-side mod for Minecraft Java Edition that combines a minimap and a full-screen world map with seed-based biome and structure predictions, live player tracking, and custom waypoints.
 
-## Установка
+## Installation
 
-1. Установите Fabric Loader от 0.18 и Fabric API для Minecraft **1.21.11**. Эта сборка рассчитана на **Windows x64, Java 21**.
-2. Скачайте [JAR из Releases](https://github.com/bolduiartem-glitch/SeedLens/releases) и положите его в папку `mods` выбранного профиля. Оставьте одну версию SeedLens.
-3. Откройте мир и введите числовой сид через раздел «Сид». Задайте название для быстрого выбора мира. Если уже установлен совместимый SeedCrackerX, предусмотрен приём готового значения через его API. Для ручного ввода дополнительный мод не требуется.
+1. Install Fabric Loader 0.18 or later and Fabric API for Minecraft **1.21.11**. This build requires **Windows x64 and Java 21**.
+2. Download the matching [release JAR](https://github.com/bolduiartem-glitch/SeedLens/releases) and place it in your profile's `mods` folder. Keep only one version of SeedLens installed.
+3. Enter a world, press **M** or **J**, and select **Seed**. Enter a signed 64-bit seed. Give it a name to find it under **Saved worlds**. SeedLens can also receive a seed from an optional compatible SeedCrackerX installation.
 
-## Карта
+## Controls
 
-- Двигайте карту мышью, меняйте масштаб колесом. Правый клик позволяет добавить личную метку.
-- Выберите биом для подсветки и настройте видимость структур. Доступны обычный мир, Незер и Энд.
-- Слой поверхности показывает данные загруженных чанков. Прогноз по сиду рассчитан на стандартную генерацию. Настройки сервера, моды генерации и старые чанки могут приводить к расхождениям.
-- Сиды, настройки и метки хранятся локально в `config/seedlens`. Сохраняйте эту папку при переносе профиля. Учитывайте правила вашего сервера.
+- Drag to pan and scroll to zoom. Right-click the map to add a waypoint. Open **Pins** to manage saved waypoints.
+- Select a biome to highlight it, or open **Structures** to filter map markers. Switch between the Overworld, Nether, and End with the dimension button.
+- **Terrain** draws the surface of loaded chunks. Beyond those chunks, predictions assume default world generation. Older chunks, datapacks, and server settings can change the results.
+- The minimap follows the player using game coordinates. No F3 overlay or external window is required.
 
-## Сборка для 1.21.11
+Settings, seeds and waypoints are stored locally under `config/seedlens`. Back up this folder when moving between profiles. Respect your server's rules.
 
-Нужны PowerShell 7, Git, JDK 21, Zig 0.13.0 и профиль Fabric, который хотя бы один раз запускался с Fabric API. Укажите JAR с API SeedCrackerX 2.15.6 как зависимость компиляции. Этот JAR не включается в выпуск.
+## Building for 1.21.11
+
+Use PowerShell 7, Git, JDK 21, Zig 0.13.0 and a local Fabric profile that has launched at least once with Fabric API installed. Supply a SeedCrackerX 2.15.6 JAR as a compile-time API dependency. It is not bundled in the release.
 
 ```powershell
 ./build.ps1 -GameDir 'C:\Minecraft\game' -Jdk 'C:\Java\jdk-21' -Zig 'C:\Zig\zig.exe' -SeedCrackerApiJar 'C:\deps\seedcrackerX-2.15.6.jar'
 ```
 
-Если библиотеки лаунчера находятся вне папки игры, укажите `-Libraries`. Путь к Fabric API можно задать через `-ApiJar`. Скрипт использует локальный клиент в пространстве имён intermediary, собирает библиотеку, запускает проверки и выводит SHA-256 файла из `dist`. Тесты охватывают историю сидов, ввод, приём значения через API, слой рельефа и отрисовку трёх измерений. Они не заменяют проверку в игре.
+Use `-Libraries` if the launcher libraries are stored outside the game directory. Use `-ApiJar` to specify a Fabric API JAR explicitly. The script compiles against the local intermediary client, builds the native library, runs the checks, and prints the SHA-256 of the JAR in `dist`. Tests cover seed history, input, API integration, surface rendering, and all three dimensions. In-game verification is separate.
 
-## Компоненты
+## Dependencies
 
-В основе прогноза лежат [Cubiomes](https://github.com/Cubitect/cubiomes) и изменения [SeedForge](https://github.com/fwsoapy/seedforge). Условия MIT входят в сборку. Публичная версия использует собственные обозначения структур. Игровые ресурсы, сторонние моды, локальные настройки и приватные наборы пиктограмм сюда не входят.
+Predictions use [Cubiomes](https://github.com/Cubitect/cubiomes) with changes from [SeedForge](https://github.com/fwsoapy/seedforge). Their MIT license notices are included. Public releases use SeedLens's own structure symbols. Game files, other mods, private settings and third-party icon packs are excluded.
 

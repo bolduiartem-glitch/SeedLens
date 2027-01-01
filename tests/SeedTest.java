@@ -9,12 +9,12 @@ class SeedTest {
   Files.writeString(tmp.resolve("settings.json"),"{\"seed\":12345}");
   Atlas a=new Atlas(tmp);
   if(!a.cfg.seeds.containsKey("12345"))throw new AssertionError();
-  a.saveSeed("-9223372036854775808","Дом");
-  a.saveSeed("9223372036854775807","Сервер");
+  a.saveSeed("-9223372036854775808","Home");
+  a.saveSeed("9223372036854775807","Server");
   a.saveSeed("-9223372036854775808","");
   try{a.saveSeed("9223372036854775808","");throw new AssertionError();}catch(NumberFormatException ok){}
   Atlas b=new Atlas(tmp);
-  if(b.cfg.seed!=Long.MIN_VALUE||b.cfg.seeds.size()!=3||!"Дом".equals(b.cfg.seeds.get(""+Long.MIN_VALUE)))throw new AssertionError();
+  if(b.cfg.seed!=Long.MIN_VALUE||b.cfg.seeds.size()!=3||!"Home".equals(b.cfg.seeds.get(""+Long.MIN_VALUE)))throw new AssertionError();
   System.out.println("click coordinates and seed persistence OK");
  }
 }

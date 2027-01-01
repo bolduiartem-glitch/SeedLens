@@ -7,12 +7,12 @@ class LinkTest {
   Atlas a=new Atlas(tmp);
   SeedCrackerAPI api=(SeedCrackerAPI)Class.forName("seedlens.SeedLink").getConstructor().newInstance();
   Object one=new Object(),two=new Object();
-  a.saveSeed("42","Первый");
+  a.saveSeed("42","First");
   Incoming.apply(a,one);
   Thread sender=new Thread(()->api.pushWorldSeed(-1234567L));
   sender.start();sender.join();
   if(Incoming.apply(a,one)!=-1234567L||a.cfg.seed!=-1234567L)throw new AssertionError();
-  if(!a.cfg.seeds.get("42").equals("Первый"))throw new AssertionError();
+  if(!a.cfg.seeds.get("42").equals("First"))throw new AssertionError();
   api.pushWorldSeed(77L);
   if(Incoming.apply(a,two)!=null)throw new AssertionError();
   Atlas b=new Atlas(tmp);
