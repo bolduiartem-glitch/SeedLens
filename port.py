@@ -57,10 +57,10 @@ def build(v):
     wrapper.write_text(Path('native/atlas.c').read_text().replace('MC_1_21_11',mc_version))
     vendor=Path('build/seedforge/vendor/cubiomes')
     sp.run([zig.resolve(),'cc','-shared','-O2','-fwrapv','-o',(target/'seedlens/atlas.dll').resolve(),wrapper.resolve(),'-I.','biomenoise.c','biomes.c','finders.c','generator.c','layers.c','noise.c','util.c','quadbase.c'],cwd=vendor,check=True)
-    jar=Path('dist')/('SeedLens-1.4.0+'+v+'.jar')
+    jar=Path('dist')/('SeedLens-1.4.1+'+v+'.jar')
     sp.run([bindir/'jar.exe','cf',jar,'-C',target,'.'],check=True)
     with zipfile.ZipFile(jar) as z:
-        assert not z.testzip() and not any(n.endswith('.png') for n in z.namelist())
+        assert not z.testzip() and sum(n.endswith('.png') for n in z.namelist())==25
     tests=p/'checks'
     tests.mkdir(exist_ok=True)
     testargs=p/'tests.args'
@@ -70,4 +70,5 @@ def build(v):
         sp.run([bindir/'java.exe','@'+str(testargs),'seedlens.'+t],check=True)
     print(v,hashlib.sha256(jar.read_bytes()).hexdigest(),flush=True)
 if __name__=='__main__':build(sys.argv[1])
+
 

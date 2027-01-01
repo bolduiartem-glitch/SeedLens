@@ -55,7 +55,7 @@ function Compile-Java([string]$folder,[string]$out,[string]$path) {
 }
 Compile-Java src "$b\classes" $cp
 Copy-Item native\SeedForge-LICENSE "$b\classes\seedlens"
-$jar="$PWD\dist\SeedLens-1.4.0+1.21.11.jar"
+$jar="$PWD\dist\SeedLens-1.4.1+1.21.11.jar"
 Invoke-Checked "$bin\jar.exe" @('cf',$jar,'-C',"$b\classes",'.','-C','resources','.')
 Compile-Java tests "$b\tests" "$jar;$cp"
 Push-Location $b
