@@ -20,3 +20,11 @@ After preparing the native source tree with build.ps1, run the following command
 ```powershell
 py -3.12 port.py 1.21.9 C:\Java\jdk-21\bin client-intermediary.jar api libraries seedcrackerX-2.15.6.jar C:\Zig\zig.exe
 ```
+
+## Legacy Fabric 1.12.2
+
+Prepare the patched native sources with build.ps1. Place an intermediary client built with the matching Legacy Fabric mappings at build/ports/1.12.2/intermediary.jar and include the legacy LWJGL 2, Gson, JNA, Mixin and Loader JARs in the launcher library directory. Run the following command using JDK 21 to produce Java 17 class files.
+
+    py -3.12 legacy.py C:\Java\jdk-21\bin C:\Minecraft\libraries C:\Zig\zig.exe
+
+This version uses separate Legacy Fabric mixins and requires Java 17 at runtime. Loaded terrain and seed import are unavailable.
